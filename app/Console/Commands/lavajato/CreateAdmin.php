@@ -48,7 +48,7 @@ class CreateAdmin extends Command
                     'name' => $name,
                     'email' => $email,
                     'password' => bcrypt($password),
-                    'status' => 'active',
+                    'active' => true,
                 ]);
 
                 $user->assignRole('admin');

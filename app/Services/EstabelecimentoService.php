@@ -13,16 +13,10 @@ class EstabelecimentoService
 
     private const CACHE_TTL = 3600; // 1 hora
 
-    public function obter(): Estabelecimento
+    public function obter(): ?Estabelecimento
     {
         return Cache::remember(self::CACHE_KEY, self::CACHE_TTL, function () {
-            $est = Estabelecimento::principal();
-
-            if (! $est) {
-                return $this->criarPrincipal();
-            }
-
-            return $est;
+            return Estabelecimento::principal();
         });
     }
 

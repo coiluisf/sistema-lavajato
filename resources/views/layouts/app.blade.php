@@ -15,9 +15,8 @@
                 <!-- Logo -->
                 <div class="h-16 flex items-center px-6 border-b border-gray-200 dark:border-gray-700">
                     @php
-                        $estabelecimento = \App\Services\EstabelecimentoService::class;
                         try {
-                            $est = app($estabelecimento)->obter();
+                            $est = app(\App\Services\EstabelecimentoService::class)->obter();
                         } catch (\Exception $e) {
                             $est = null;
                         }
@@ -34,7 +33,7 @@
                             <div class="text-sm font-bold text-gray-900 dark:text-white truncate">
                                 {{ $est?->nome_fantasia ?? config('app.name') }}
                             </div>
-                            @if ($est?->exibir_nome_com_logo && $est->logo_path)
+                            @if ($est && $est->exibir_nome_com_logo && $est->logo_path)
                                 <div class="text-xs text-gray-500 dark:text-gray-400 truncate">
                                     {{ config('app.name') }}
                                 </div>

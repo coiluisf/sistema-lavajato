@@ -14,7 +14,9 @@ class UserManagementTest extends TestCase
     use RefreshDatabase;
 
     protected User $admin;
+
     protected User $manager;
+
     protected User $operator;
 
     protected function setUp(): void
