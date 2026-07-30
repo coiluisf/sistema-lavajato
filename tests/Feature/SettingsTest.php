@@ -10,6 +10,8 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class SettingsTest extends TestCase
@@ -23,11 +25,24 @@ class SettingsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        app()['cache']->forget('spatie.permission.cache');
+
+        Permission::firstOrCreate(['name' => 'settings.view']);
+        Permission::firstOrCreate(['name' => 'settings.update']);
+        Permission::firstOrCreate(['name' => 'settings.appearance.update']);
+
+        $role = Role::firstOrCreate(['name' => 'manager']);
+        $role->syncPermissions(['settings.view', 'settings.update', 'settings.appearance.update']);
+
         $this->user = User::create([
             'name' => 'Test User',
             'email' => 'test@example.com',
             'password' => bcrypt('password'),
+            'active' => true,
         ]);
+        $this->user->assignRole('manager');
+
         $this->estabelecimento = Estabelecimento::create([
             'chave' => 'principal',
             'nome_fantasia' => 'Lava Jato Test',
@@ -41,6 +56,16 @@ class SettingsTest extends TestCase
                 'fecha_as' => $i >= 1 && $i <= 5 ? '18:00' : null,
             ]);
         }
+
+        ConfiguracaoRecibo::firstOrCreate(
+            ['chave' => 'principal'],
+            ['exibir_documento' => true, 'exibir_telefone' => true]
+        );
+
+        ConfiguracaoSistema::firstOrCreate(
+            ['chave' => 'principal'],
+            ['fuso_horario' => 'America/Sao_Paulo']
+        );
     }
 
     // Access Control Tests
