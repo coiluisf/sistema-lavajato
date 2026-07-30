@@ -101,15 +101,29 @@
                 </nav>
 
                 <!-- Footer -->
-                <div class="px-4 py-4 border-t border-gray-200 dark:border-gray-700">
-                    <div class="flex items-center">
-                        <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700"></div>
-                        <div class="ml-3">
-                            <p class="text-sm font-medium text-gray-900 dark:text-white">Visitante</p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400">Fundação 0.1.0</p>
+                @auth
+                    <div class="px-4 py-4 border-t border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center flex-1">
+                                <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                                    <span class="text-gray-600 dark:text-gray-300 font-semibold">{{ substr(auth()->user()->name, 0, 1) }}</span>
+                                </div>
+                                <div class="ml-3 flex-1 min-w-0">
+                                    <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{{ auth()->user()->name }}</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ auth()->user()->getRoleNames()->first() ?? 'Sem cargo' }}</p>
+                                </div>
+                            </div>
+                            <form method="POST" action="{{ route('logout') }}" class="ml-2">
+                                @csrf
+                                <button type="submit" class="p-1 text-gray-500 hover:text-gray-900 dark:hover:text-white" title="Logout">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                    </svg>
+                                </button>
+                            </form>
                         </div>
                     </div>
-                </div>
+                @endauth
             </div>
         </aside>
 

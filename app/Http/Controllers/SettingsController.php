@@ -18,19 +18,21 @@ class SettingsController extends Controller
 {
     public function __construct(private EstabelecimentoService $estabelecimentoService)
     {
-        $this->middleware('auth');
     }
 
     public function index()
     {
         $estabelecimento = $this->estabelecimentoService->obter();
-        $horarios = HorarioFuncionamento::orderBy('dia_semana')->get();
-        $recibos = ConfiguracaoRecibo::first() ?? ConfiguracaoRecibo::create();
-        $configuracao = ConfiguracaoSistema::first() ?? ConfiguracaoSistema::create(ConfiguracaoSistema::padrao());
+        if (! $estabelecimento) {
+            abort(500, 'Estabelecimento principal não encontrado. Execute: php artisan migrate:fresh --seed');
+        }
 
-        if ($horarios->isEmpty()) {
-            $this->gerarHorariosVazios();
-            $horarios = HorarioFuncionamento::orderBy('dia_semana')->get();
+        $horarios = HorarioFuncionamento::orderBy('dia_semana')->get();
+        $recibos = ConfiguracaoRecibo::where('chave', 'principal')->first();
+        $configuracao = ConfiguracaoSistema::where('chave', 'principal')->first();
+
+        if (! $recibos || ! $configuracao || $horarios->isEmpty()) {
+            abort(500, 'Configurações incompletas. Execute: php artisan migrate:fresh --seed');
         }
 
         return view('settings.index', compact('estabelecimento', 'horarios', 'recibos', 'configuracao'));
@@ -83,14 +85,14 @@ class SettingsController extends Controller
 
     public function updateRecibos(UpdateRecibosRequest $request)
     {
-        ConfiguracaoRecibo::query()->update($request->validated());
+        ConfiguracaoRecibo::where('chave', 'principal')->firstOrFail()->update($request->validated());
 
         return redirect()->route('settings.index')->with('success', 'Configurações de recibos atualizadas com sucesso.');
     }
 
     public function updateConfiguracao(UpdateConfiguracaoRequest $request)
     {
-        ConfiguracaoSistema::query()->update($request->validated());
+        ConfiguracaoSistema::where('chave', 'principal')->firstOrFail()->update($request->validated());
 
         return redirect()->route('settings.index')->with('success', 'Preferências atualizadas com sucesso.');
     }
