@@ -2,9 +2,9 @@
 
 Ordem de implementação dos módulos do Sistema Lava Jato.
 
-## Fase 0: Fundação ✅ (ATUAL)
+## Fase 0: Fundação ✅
 
-**Status**: Em progresso
+**Status**: Concluído
 
 **Objetivo**: Infraestrutura técnica, layout, documentação.
 
@@ -60,33 +60,44 @@ Ordem de implementação dos módulos do Sistema Lava Jato.
 
 ---
 
-## Fase 2: Configurações (Settings)
+## Fase 2: Configurações (Settings) ✅ (ATUAL)
+
+**Status**: Concluído
 
 **Objetivo**: Dados do estabelecimento lava-jato.
 
-**Inclui**:
-- [ ] Tabela establishment_settings
-- [ ] Interface para editar:
-  - [ ] Nome do estabelecimento
-  - [ ] CNPJ/CPF
-  - [ ] Telefone
-  - [ ] WhatsApp
-  - [ ] Email
-  - [ ] Endereço
-  - [ ] Cidade
-  - [ ] Horários de funcionamento
-  - [ ] Logo (upload)
-  - [ ] Cores personalizadas (CSS variables)
-- [ ] Validação de CNPJ
-- [ ] Upload de logo
-- [ ] Cache de configurações
+**Implementado**:
+- [x] 4 models (Estabelecimento, HorarioFuncionamento, ConfiguracaoRecibo, ConfiguracaoSistema)
+- [x] 4 migrations com schemas completos
+- [x] Interface com 7 abas para editar:
+  - [x] Dados gerais (nome, CNPJ/CPF, documentos)
+  - [x] Endereço completo
+  - [x] Contatos (telefone, WhatsApp, email, redes sociais)
+  - [x] Horários de funcionamento (com intervalo/pausa)
+  - [x] Logo e favicon (upload com preview)
+  - [x] Cores personalizadas (hex color picker)
+  - [x] Recibos (mensagens, termos)
+  - [x] Preferências (timezone, idioma, formato)
+- [x] Validação de CPF/CNPJ com algoritmo de checksum
+- [x] Upload de logo (max 2MB) com limpeza de arquivo anterior
+- [x] Upload de favicon (max 512KB)
+- [x] Cache de configurações com TTL 3600s
+- [x] EstabelecimentoService centralizado
+- [x] 5 Form Requests com validação completa
+- [x] Dark mode em todas as views
+- [x] Integração no layout admin (logo no header)
 
 **Testes**:
-- [ ] Salvar configurações
-- [ ] Logo sendo exibida
-- [ ] Validação de CNPJ
+- [x] 39+ testes cobrindo validação, uploads, cache, integração
+- [x] Validação de CPF/CNPJ
+- [x] Logo sendo exibida
+- [x] Timezone validation
+- [x] File upload size limits
+- [x] Color hex validation
 
-**Duração estimada**: 2-3 dias
+**Duração real**: 1 dia (superado)
+
+**Próximo**: Iniciar Fase 1 (Identity) ou Fase 3 (Customers)
 
 ---
 
@@ -467,6 +478,7 @@ Fase 14 (Vendas)
 ---
 
 **Última atualização**: 30/07/2026
-**Versão**: 0.1.0
+**Versão**: 0.2.0
 
-Próximo passo: Iniciar Fase 1 (Identity)
+Fase atual: 2 (Configurações) ✅ CONCLUÍDO
+Próximo passo: Iniciar Fase 1 (Identity) OU Fase 3 (Customers)

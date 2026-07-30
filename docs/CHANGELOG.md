@@ -72,6 +72,82 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/).
 
 ---
 
+## [0.2.0] — 30/07/2026
+
+### Adicionado (Fase 2 — Configurações do Estabelecimento)
+
+#### Models & Database
+- [x] Model `Estabelecimento` com todos os campos de identificação, endereço e contato
+- [x] Model `HorarioFuncionamento` com suporte a múltiplos períodos por dia
+- [x] Model `ConfiguracaoRecibo` para customização de recibos
+- [x] Model `ConfiguracaoSistema` para preferências globais
+- [x] 4 migrations com schemas completos e índices
+- [x] Unique constraint em `estabelecimentos.chave` (garante único principal)
+- [x] Casting automático de tipos (boolean, date, time)
+
+#### Controllers & Requests
+- [x] `SettingsController` com 8 ações (index, update*, delete*)
+- [x] 5 Form Requests com validação completa
+  - `UpdateEstabelecimentoRequest` (normalização de documento/CEP/telefone)
+  - `UpdateHorariosRequest` (array de horários, validação condicional)
+  - `UpdateAparenciaRequest` (upload de arquivos, validação de hex)
+  - `UpdateRecibosRequest` (múltiplos campos de texto)
+  - `UpdateConfiguracaoRequest` (enum e timezone validation)
+
+#### Services & Helpers
+- [x] `EstabelecimentoService` (singleton, cache 3600s, invalidação manual)
+- [x] `Validators` helper com CPF/CNPJ, normalização de documentos
+
+#### Views & Routes
+- [x] 7 abas na página `/configuracoes` (dados-gerais, endereço, contatos, horários, aparência, recibos, preferências)
+- [x] Upload de logo (max 2MB, png/jpg/jpeg/webp) com preview
+- [x] Upload de favicon (max 512KB) com preview
+- [x] Color picker com validação de hex (#XXXXXX)
+- [x] Configuração de horários com intervalo/pausa
+- [x] 8 rotas RESTful com middleware `auth`
+- [x] Suporte a dark mode em todas as views
+
+#### Testing
+- [x] Suite de 39+ testes cobrindo:
+  - Access control (autenticação)
+  - Validação de todos os campos
+  - Upload de arquivos (logo, favicon)
+  - CPF/CNPJ validation
+  - Timezone e enum validation
+  - Cache invalidation
+  - Integration tests
+  - Factories para modelos
+
+#### Layout & Integration
+- [x] Logo do estabelecimento no header do admin
+- [x] Nome do estabelecimento no sidebar
+- [x] Link para Configurações no menu principal
+- [x] Cache automático com TTL configurável
+
+### Alterado
+
+- [x] `resources/views/layouts/app.blade.php` — Adicionado logo e nome do estabelecimento
+- [x] `routes/web.php` — Rotas de configurações adicionadas
+
+### Tecnologias Utilizadas
+
+- **Backend**: Laravel 12, Eloquent ORM, Form Requests
+- **Banco**: MySQL, migrations com índices
+- **Frontend**: Blade, Tailwind CSS, Alpine.js (para abas)
+- **Testing**: Pest with RefreshDatabase
+- **Validação**: Laravel validation rules + custom validators
+
+### Notas Importantes
+
+- Sistema mono-tenant: um único estabelecimento por instalação
+- Cache gerenciável manualmente: `EstabelecimentoService::invalidarCache()`
+- Uploads gerenciados em `storage/app/public/establishment/`
+- Padrões de negócio implementados na service layer
+- Todas as views com suporte a dark mode
+- Normalização automática de dados de entrada
+
+---
+
 ## [Unreleased] — Próximas versões
 
 ### Próximas Fases
@@ -115,4 +191,4 @@ Exemplo: `1.2.3`
 ---
 
 **Última atualização**: 30/07/2026
-**Versão atual**: 0.1.0
+**Versão atual**: 0.2.0
