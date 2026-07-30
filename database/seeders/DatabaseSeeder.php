@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             PermissionSeeder::class,
+            ConfigurationSeeder::class,
         ]);
 
         Estabelecimento::firstOrCreate(

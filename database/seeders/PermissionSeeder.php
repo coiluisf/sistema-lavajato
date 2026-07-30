@@ -13,12 +13,12 @@ class PermissionSeeder extends Seeder
         app()['cache']->forget('spatie.permission.cache');
 
         $permissions = [
-            'view dashboard',
-            'manage settings',
-            'manage users',
-            'manage customers',
-            'manage services',
-            'manage orders',
+            'dashboard.view',
+            'settings.view',
+            'settings.update',
+            'settings.appearance.update',
+            'users.manage',
+            'audit.view',
         ];
 
         foreach ($permissions as $permission) {
@@ -27,9 +27,19 @@ class PermissionSeeder extends Seeder
 
         $roles = [
             'admin' => $permissions,
-            'manager' => ['view dashboard', 'manage customers', 'manage services', 'manage orders'],
-            'operator' => ['view dashboard', 'manage customers', 'manage orders'],
-            'accountant' => ['view dashboard', 'manage settings'],
+            'manager' => [
+                'dashboard.view',
+                'settings.view',
+                'settings.update',
+                'audit.view',
+            ],
+            'operator' => [
+                'dashboard.view',
+            ],
+            'accountant' => [
+                'dashboard.view',
+                'settings.view',
+            ],
         ];
 
         foreach ($roles as $roleName => $rolePermissions) {

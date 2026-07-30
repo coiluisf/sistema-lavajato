@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class ConfiguracaoSistema extends Model
 {
+    protected $table = 'configuracoes_sistema';
+
     protected $fillable = [
         'fuso_horario', 'formato_data', 'formato_hora', 'exibir_segundos',
         'itens_por_pagina', 'tema_visual', 'idioma', 'moeda',

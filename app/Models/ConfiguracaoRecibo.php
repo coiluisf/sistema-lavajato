@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class ConfiguracaoRecibo extends Model
 {
+    protected $table = 'configuracoes_recibo';
+
     protected $fillable = [
         'nome_exibido', 'exibir_documento', 'exibir_telefone', 'exibir_endereco', 'exibir_logo',
         'mensagem_agradecimento', 'texto_rodape', 'termos_observacoes',

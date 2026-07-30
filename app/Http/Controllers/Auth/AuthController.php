@@ -36,7 +36,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $user = Auth::user();
-        if ($user->status === 'inactive') {
+        if (! $user->active) {
             Auth::logout();
             AuditLog::create([
                 'user_id' => $user->id,
