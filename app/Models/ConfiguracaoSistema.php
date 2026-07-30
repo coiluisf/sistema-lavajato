@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable([
-    'fuso_horario', 'formato_data', 'formato_hora', 'exibir_segundos',
-    'itens_por_pagina', 'tema_visual', 'idioma', 'moeda'
-])]
 class ConfiguracaoSistema extends Model
 {
+    protected $fillable = [
+        'fuso_horario', 'formato_data', 'formato_hora', 'exibir_segundos',
+        'itens_por_pagina', 'tema_visual', 'idioma', 'moeda',
+    ];
+
     protected function casts(): array
     {
         return [

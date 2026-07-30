@@ -2,21 +2,22 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable([
-    'chave', 'nome_fantasia', 'razao_social', 'tipo_documento', 'documento',
-    'inscricao_estadual', 'inscricao_municipal', 'responsavel', 'inicio_atividades', 'descricao',
-    'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'estado', 'referencia',
-    'telefone', 'whatsapp', 'email', 'site', 'instagram', 'facebook', 'texto_atendimento',
-    'logo_path', 'favicon_path', 'cor_primaria', 'cor_secundaria', 'cor_destaque',
-    'exibir_nome_com_logo', 'ativo'
-])]
 class Estabelecimento extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'chave', 'nome_fantasia', 'razao_social', 'tipo_documento', 'documento',
+        'inscricao_estadual', 'inscricao_municipal', 'responsavel', 'inicio_atividades', 'descricao',
+        'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'estado', 'referencia',
+        'telefone', 'whatsapp', 'email', 'site', 'instagram', 'facebook', 'texto_atendimento',
+        'logo_path', 'favicon_path', 'cor_primaria', 'cor_secundaria', 'cor_destaque',
+        'exibir_nome_com_logo', 'ativo',
+    ];
+
     protected function casts(): array
     {
         return [

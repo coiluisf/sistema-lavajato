@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable([
-    'dia_semana', 'aberto', 'abre_as', 'fecha_as',
-    'intervalo_inicio', 'intervalo_fim', 'observacao'
-])]
 class HorarioFuncionamento extends Model
 {
     use HasFactory;
+
+    protected $table = 'horarios_funcionamento';
+
+    protected $fillable = [
+        'dia_semana', 'aberto', 'abre_as', 'fecha_as',
+        'intervalo_inicio', 'intervalo_fim', 'observacao',
+    ];
+
     protected function casts(): array
     {
         return [
