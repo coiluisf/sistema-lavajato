@@ -24,6 +24,7 @@ class CreateAdmin extends Command
 
         if ($password !== $confirmPassword) {
             $this->error('Senhas não conferem!');
+
             return 1;
         }
 
@@ -37,6 +38,7 @@ class CreateAdmin extends Command
             foreach ($validator->errors()->all() as $error) {
                 $this->error($error);
             }
+
             return 1;
         }
 
@@ -53,13 +55,14 @@ class CreateAdmin extends Command
 
                 $this->info("Administrador '{$name}' criado com sucesso!");
                 $this->line("E-mail: {$email}");
-                $this->line("Status: Ativo");
-                $this->line("Cargo: Administrador");
+                $this->line('Status: Ativo');
+                $this->line('Cargo: Administrador');
             });
 
             return 0;
         } catch (\Exception $e) {
-            $this->error('Erro ao criar administrador: ' . $e->getMessage());
+            $this->error('Erro ao criar administrador: '.$e->getMessage());
+
             return 1;
         }
     }

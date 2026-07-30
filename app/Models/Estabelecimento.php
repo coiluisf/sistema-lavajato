@@ -78,6 +78,6 @@ class Estabelecimento extends Model
             return $this->instagram;
         }
 
-        return 'https://instagram.com/' . ltrim($this->instagram, '@');
+        return 'https://instagram.com/'.ltrim($this->instagram, '@');
     }
 }

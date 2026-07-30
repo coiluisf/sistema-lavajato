@@ -30,7 +30,7 @@ class UpdateEstabelecimentoRequest extends FormRequest
                             $fail('CNPJ inválido.');
                         }
                     }
-                }
+                },
             ],
             'inscricao_estadual' => 'nullable|string|max:20',
             'inscricao_municipal' => 'nullable|string|max:20',

@@ -29,6 +29,7 @@ class UserController extends Controller
     public function create()
     {
         $roles = Role::all();
+
         return view('admin.users.create', compact('roles'));
     }
 
@@ -56,6 +57,7 @@ class UserController extends Controller
     public function edit(User $user)
     {
         $roles = Role::all();
+
         return view('admin.users.edit', compact('user', 'roles'));
     }
 
@@ -123,11 +125,11 @@ class UserController extends Controller
 
         DB::transaction(function () use ($user) {
             $oldActive = $user->active;
-            $user->update(['active' => !$user->active]);
+            $user->update(['active' => ! $user->active]);
 
             AuditLog::create([
                 'user_id' => auth()->id(),
-                'event' => 'user_' . ($user->active ? 'activated' : 'deactivated'),
+                'event' => 'user_'.($user->active ? 'activated' : 'deactivated'),
                 'auditable_type' => User::class,
                 'auditable_id' => $user->id,
                 'old_values' => ['active' => $oldActive],
@@ -138,6 +140,7 @@ class UserController extends Controller
         });
 
         $action = $user->active ? 'ativado' : 'desativado';
+
         return redirect()->route('admin.users.index')
             ->with('success', "Usuário {$action} com sucesso.");
     }

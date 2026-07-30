@@ -9,16 +9,13 @@ use App\Http\Requests\Settings\UpdateHorariosRequest;
 use App\Http\Requests\Settings\UpdateRecibosRequest;
 use App\Models\ConfiguracaoRecibo;
 use App\Models\ConfiguracaoSistema;
-use App\Models\Estabelecimento;
 use App\Models\HorarioFuncionamento;
 use App\Services\EstabelecimentoService;
 use Illuminate\Support\Facades\Storage;
 
 class SettingsController extends Controller
 {
-    public function __construct(private EstabelecimentoService $estabelecimentoService)
-    {
-    }
+    public function __construct(private EstabelecimentoService $estabelecimentoService) {}
 
     public function index()
     {

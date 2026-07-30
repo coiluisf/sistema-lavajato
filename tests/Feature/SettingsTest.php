@@ -17,6 +17,7 @@ class SettingsTest extends TestCase
     use RefreshDatabase;
 
     protected User $user;
+
     protected Estabelecimento $estabelecimento;
 
     protected function setUp(): void
@@ -569,7 +570,7 @@ class SettingsTest extends TestCase
     {
         $this->actingAs($this->user)
             ->get('/configuracoes')
-            ->assertViewHas('estabelecimento', fn($est) => $est->chave === 'principal');
+            ->assertViewHas('estabelecimento', fn ($est) => $est->chave === 'principal');
     }
 
     public function test_multiple_updates_maintain_single_record(): void

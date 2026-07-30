@@ -2,14 +2,15 @@
 
 namespace App\Services;
 
-use App\Models\Estabelecimento;
-use App\Models\ConfiguracaoSistema;
 use App\Models\ConfiguracaoRecibo;
+use App\Models\ConfiguracaoSistema;
+use App\Models\Estabelecimento;
 use Illuminate\Support\Facades\Cache;
 
 class EstabelecimentoService
 {
     private const CACHE_KEY = 'estabelecimento_principal';
+
     private const CACHE_TTL = 3600; // 1 hora
 
     public function obter(): Estabelecimento

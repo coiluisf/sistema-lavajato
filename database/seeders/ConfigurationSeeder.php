@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\ConfiguracaoRecibo;
 use App\Models\ConfiguracaoSistema;
 use App\Models\HorarioFuncionamento;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ConfigurationSeeder extends Seeder
