@@ -89,12 +89,12 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
-        $this->preventLastAdmin($user);
-
         if (auth()->id() === $user->id) {
             return redirect()->route('admin.users.index')
                 ->with('error', 'Você não pode deletar sua própria conta.');
         }
+
+        $this->preventLastAdmin($user);
 
         DB::transaction(function () use ($user) {
             AuditLog::create([
@@ -116,12 +116,12 @@ class UserController extends Controller
 
     public function toggleActive(User $user)
     {
-        $this->preventLastAdmin($user);
-
         if (auth()->id() === $user->id) {
             return redirect()->route('admin.users.index')
                 ->with('error', 'Você não pode desativar sua própria conta.');
         }
+
+        $this->preventLastAdmin($user);
 
         DB::transaction(function () use ($user) {
             $oldActive = $user->active;
